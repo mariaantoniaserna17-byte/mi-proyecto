@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+     <link rel="stylesheet" href="estilo.css" />
+<head>
+    <meta charset="UTF-8" />
+    <title>Saludo Personalizado</title>
+</head>
+<body>
+    <h1>Bienvenido</h1>
+
+    <form id="userForm">
+        <label for="name">Nombre:</label><br />  // Aqui se pide el nombre de la persona 
+        <input type="text" id="name" name="name" required /><br /><br />
+
+        <label for="age">Edad:</label><br />
+        <input type="number" id="age" name="age" required min="1" /><br /><br />
+
+        <button type="submit">Listo</button>
+    </form>
+
+    <p id="mensaje"></p>
+
+    <form id="arrays">
+        <input type="text" id="item" placeholder="Escribe un hobbie" required>
+        <button id="agregar" type="submit">Agregar</button>
+        <ul id="lista"></ul>
+    </form>
+    <h1>Cambia el fondo </h1>
+    <button id="btnColor">Cambia el color</button>
+
+    <script>
+        // Saludo personalizado
+        const form = document.getElementById('userForm');
+        const mensaje = document.getElementById('mensaje');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();  // Evitar recarga
+
+            const name = document.getElementById('name').value.trim();
+            const age = document.getElementById('age').value.trim();
+
+            if (name && age) {
+                mensaje.textContent = `¡Hola bienvenido a nuestra página web, ${name}!`;
+            } else {
+                mensaje.textContent = '';
+            }
+        });
+
+        // Array para almacenar hobbies
+        const hobbies = [];
+
+        // Elementos para agregar hobbies
+        const arraysForm = document.getElementById('arrays');
+        const input = document.getElementById('item');
+        const lista = document.getElementById('lista');
+
+        arraysForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Evitar recarga del formulario
+
+            const nuevoHobbie = input.value.trim();
+
+            if (nuevoHobbie !== '') {
+                hobbies.push(nuevoHobbie); // Guardar en el array
+
+                // Crear nuevo elemento de lista y mostrarlo
+                const li = document.createElement('li');
+                li.textContent = nuevoHobbie;
+                lista.appendChild(li);
+
+                input.value = ''; // Limpiar input
+            }
+        });
+        const boton = document.getElementById('btnColor');
+
+        boton.addEventListener('click', () => {
+            // Cambiamos el color de fondo del body a un color aleatorio
+            const colores = ['pink', 'blue', '#99bbff', '#cce0ff', 'orange'];
+            const colorAleatorio = colores[Math.floor(Math.random() * colores.length)];
+
+            document.body.style.backgroundColor = colorAleatorio;
+        });
+    </script>
+</body>
+</html>
